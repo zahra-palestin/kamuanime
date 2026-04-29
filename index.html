@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Untuk anime wibu 🔥</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background efek cahaya -->
+    <div class="bg-light"></div>
+    
+    <!-- Partikel bawang dan popcorn -->
+    <div class="floating-items"></div>
+
+    <div class="container">
+        <div class="card">
+            <!-- Stiker anime di pojok -->
+            <div class="anime-sticker">
+                <div class="sticker-emoji">👁️👄👁️</div>
+                <div class="sticker-text">WELLKEUN</div>
+            </div>
+
+            <!-- Header dengan judul kocak -->
+            <div class="header">
+                <div class="badge-cinema">
+                    🎬🍿 NONTON BIOSKOP BARENG 🎬🍿
+                </div>
+                <h1 class="title">
+                    <span class="title-part">UNTUK</span>
+                    <span class="title-name">ANIME WIBU 🔥</span>
+                </h1>
+            </div>
+
+            <!-- Area kutipan utama - yang diminta -->
+            <div class="quote-box">
+                <div class="quote-icon-left">💨</div>
+                <div class="quote-text">
+                    <p class="line1">"KAMU MIRIP ANIME</p>
+                    <p class="line2">BAU BAWANG!"</p>
+                </div>
+                <div class="quote-icon-right">🧅</div>
+            </div>
+
+            <!-- Emoticon fuck yang diminta - dengan animasi -->
+            <div class="fuck-zone">
+                <div class="fuck-emoji fuck1">🖕😎🖕</div>
+                <div class="fuck-emoji fuck2">ANIME YEAHH!!</div>
+                <div class="fuck-emoji fuck3">(╯°□°)╯︵ ┻━┻</div>
+            </div>
+
+            <!-- Cerita bioskop + ucapan terima kasih -->
+            <div class="story-box">
+                <div class="story-header">
+                    <span>🎫  NONTON 🎫</span>
+                </div>
+                <div class="story-content">
+                    <p>Makasih banyak ya kakak udah traktir aku nonton bioskop! 🍿✨</p>
+                    <p>Filmnya seru, tapi yang lebih seru ya tetep kamu yang mirip anime bau bawang wkwkwk 🤣</p>
+                    <p class="highlight">Jujur aku seneng banget, next traktir lagi yaa 🥺👉👈</p>
+                </div>
+            </div>
+
+            <!-- HATURNUHUN - besar dan khas Sunda -->
+            <div class="hatur-section">
+                <div class="hatur-badge">
+                    <span class="hatur-word">HATURNUHUN</span>
+                    <span class="hatur-sub">🙏✨ NUHUN PISAN EUY ✨🙏</span>
+                </div>
+            </div>
+
+            <!-- Tombol interaktif dan love -->
+            <div class="action-buttons">
+                <button class="btn-love" id="btnLove">
+                    💖 BALAS TRAKTIR VIRTUAL 💖
+                </button>
+                <button class="btn-onion" id="btnOnion">
+                    🧅 TEKAN KALAU BAU BAWANG 🧅
+                </button>
+            </div>
+
+            <!-- Footer caption lucu -->
+            <div class="footer-note">
+                <span>from: adek cantik 😘</span>
+                <span class="dot-sep">•</span>
+                <span>#KamuAnimeBauBawang</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifikasi floating buatan -->
+    <div id="toastMsg" class="toast-message"></div>
+
+    <script>
+        const btnLove = document.getElementById('btnLove');
+        const btnOnion = document.getElementById('btnOnion');
+        const toast = document.getElementById('toastMsg');
+        const floatingContainer = document.querySelector('.floating-items');
+
+        function showToast(message, emoji = '🎬') {
+            toast.innerHTML = `${emoji} ${message} ${emoji}`;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Tombol balas traktir
+        btnLove.addEventListener('click', () => {
+            showToast('Makasih kakak gemink! Next nonton lagi yuk! 🍿❤️', '🎟️');
+            createPopcornConfetti();
+            // tambahan efek fuck santai
+            const fakeFuck = document.createElement('div');
+            fakeFuck.className = 'fly-fuck';
+            fakeFuck.innerText = '🖕 THANKS ANIME 🖕';
+            fakeFuck.style.left = Math.random() * 70 + 15 + '%';
+            document.body.appendChild(fakeFuck);
+            setTimeout(() => fakeFuck.remove(), 1800);
+        });
+
+        // Tombol bau bawang
+        btnOnion.addEventListener('click', () => {
+            showToast('WANGI BANGET BAU BAWANG!!! 🧅💨', '🧅');
+            spawnOnionExplosion();
+            
+            // munculin teks tambahan
+            const onionMsg = document.createElement('div');
+            onionMsg.className = 'fly-onion-text';
+            onionMsg.innerText = 'BAU BAWANG ANIME!!! 🧅🖕';
+            onionMsg.style.left = Math.random() * 60 + 20 + '%';
+            document.body.appendChild(onionMsg);
+            setTimeout(() => onionMsg.remove(), 2000);
+        });
+
+        // Konfeti ala popcorn
+        function createPopcornConfetti() {
+            for (let i = 0; i < 60; i++) {
+                const pop = document.createElement('div');
+                pop.className = 'popcorn-confetti';
+                pop.innerHTML = ['🍿', '🎬', '✨', '🍿', '🎫', '💖'][Math.floor(Math.random() * 6)];
+                pop.style.left = Math.random() * 100 + '%';
+                pop.style.fontSize = Math.random() * 20 + 16 + 'px';
+                pop.style.animationDuration = Math.random() * 1.5 + 1 + 's';
+                pop.style.top = '-30px';
+                document.body.appendChild(pop);
+                setTimeout(() => pop.remove(), 2500);
+            }
+        }
+
+        // Ledakan bawang dan FUCK
+        function spawnOnionExplosion() {
+            for (let i = 0; i < 25; i++) {
+                const onionBit = document.createElement('div');
+                onionBit.className = 'onion-bit';
+                onionBit.innerHTML = Math.random() > 0.6 ? '🧅' : (Math.random() > 0.5 ? '🖕' : '💨');
+                onionBit.style.left = Math.random() * 100 + '%';
+                onionBit.style.fontSize = Math.random() * 20 + 14 + 'px';
+                onionBit.style.animationDuration = Math.random() * 1.2 + 0.8 + 's';
+                document.body.appendChild(onionBit);
+                setTimeout(() => onionBit.remove(), 2000);
+            }
+        }
+
+        // Membuat floating bawang & popcorn random di background
+        for (let i = 0; i < 18; i++) {
+            const floatEl = document.createElement('div');
+            floatEl.className = 'bg-floating';
+            const icons = ['🧅', '🍿', '🎬', '🖕', '💨', '😤'];
+            floatEl.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            floatEl.style.left = Math.random() * 100 + '%';
+            floatEl.style.animationDelay = Math.random() * 15 + 's';
+            floatEl.style.fontSize = Math.random() * 26 + 16 + 'px';
+            floatEl.style.opacity = Math.random() * 0.3 + 0.15;
+            floatEl.style.animationDuration = Math.random() * 18 + 12 + 's';
+            floatingContainer.appendChild(floatEl);
+        }
+    </script>
+</body>
+</html>
